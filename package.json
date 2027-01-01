@@ -6,7 +6,9 @@
 		"dev": "next dev",
 		"build": "next build",
 		"start": "next start",
-		"lint": "next lint"
+		"lint": "next lint",
+		"pretest": "next build",
+		"test": "node --test tests/site.test.mjs"
 	},
 	"dependencies": {
 		"@tailwindcss/typography": "^0.5.15",
@@ -15,7 +17,7 @@
 		"framer-motion": "^10.16.16",
 		"js-confetti": "^0.12.0",
 		"lucide-react": "^0.553.0",
-		"next": "^14.0.4",
+		"next": "^15.5.31",
 		"next-seo": "^6.6.0",
 		"next-sitemap": "^4.2.3",
 		"popmotion": "^11.0.5",
@@ -27,7 +29,7 @@
 		"react-scroll-to-top": "^3.0.0",
 		"remark-gfm": "^4.0.0",
 		"schema-dts": "^1.1.2",
-		"sharp": "^0.33.5",
+		"sharp": "^0.35.6",
 		"smoothscroll-polyfill": "^0.4.4",
 		"tailwind-merge": "^2.2.0"
 	},
@@ -38,9 +40,17 @@
 		"autoprefixer": "^10.0.1",
 		"daisyui": "^4.4.21",
 		"eslint": "^8",
-		"eslint-config-next": "14.0.4",
-		"postcss": "^8",
+		"eslint-config-next": "^15.5.31",
+		"postcss": "^8.5.23",
 		"tailwindcss": "^3.3.0",
 		"typescript": "^5"
+	},
+	"overrides": {
+		"@tailwindcss/typography": {
+			"postcss-selector-parser": "^6.1.6"
+		},
+		"next": {
+			"postcss": "$postcss"
+		}
 	}
 }
