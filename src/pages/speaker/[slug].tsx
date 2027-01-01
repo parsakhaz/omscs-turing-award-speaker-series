@@ -78,12 +78,15 @@ const SpeakerPage = ({ speaker }: { speaker: any }) => {
 	const allSpeakers = [...speakersData2026, ...speakersData2025, ...speakersData2024, ...speakersData2023];
 	const otherSpeakers = allSpeakers.filter((s) => s.slug !== speaker.slug);
 
+	// Link previews and structured data need an absolute URL; <Image> keeps the local path.
+	const speakerPhotoUrl = new URL(speaker.speakerPhoto, 'https://www.turing.rsvp').href;
+
 	const personStructuredData: WithContext<Person> = {
 		'@context': 'https://schema.org',
 		'@type': 'Person',
 		name: speaker.name,
 		description: speaker.description,
-		image: speaker.speakerPhoto,
+		image: speakerPhotoUrl,
 		url: `https://www.turing.rsvp/speaker/${speaker.slug}`,
 	};
 
@@ -92,7 +95,7 @@ const SpeakerPage = ({ speaker }: { speaker: any }) => {
 		'@type': 'Event',
 		name: `${speaker.name} - Turing Speaker Series`,
 		description: speaker.description,
-		image: speaker.speakerPhoto,
+		image: speakerPhotoUrl,
 		startDate: speaker.isoDate,
 		endDate: speaker.isoDate,
 		location: {
@@ -103,7 +106,7 @@ const SpeakerPage = ({ speaker }: { speaker: any }) => {
 		performer: {
 			'@type': 'Person',
 			name: speaker.name,
-			image: speaker.speakerPhoto,
+			image: speakerPhotoUrl,
 			// ... other fields ...
 		},
 		organizer: {
@@ -121,7 +124,7 @@ const SpeakerPage = ({ speaker }: { speaker: any }) => {
 				openGraph={{
 					title: `${speaker.name} | Biography, Career & Awards - Turing Minds`,
 					description: speaker.description,
-					images: [{ url: speaker.speakerPhoto, alt: speaker.name }],
+					images: [{ url: speakerPhotoUrl, alt: speaker.name }],
 					type: 'website',
 					url: `https://www.turing.rsvp/speaker/${speaker.slug}`,
 				}}
