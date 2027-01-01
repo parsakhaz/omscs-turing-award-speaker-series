@@ -44,7 +44,30 @@ for (const [slug, photo] of [
 		assert.equal(optimized.status, 200);
 		assert.match(optimized.headers.get('content-type'), /^image\//);
 	});
+
+	test(`${slug}'s link preview and structured data use the absolute photo URL`, async () => {
+		const html = await (await fetch(`${origin}/speaker/${slug}`)).text();
+		const expected = `https://www.turing.rsvp${photo}`;
+
+		const ogImages = [...html.matchAll(/<meta property="og:image" content="([^"]*)"/g)].map(([, url]) => url);
+		assert.deepEqual(ogImages, [expected]);
+
+		const items = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].map(([, json]) => JSON.parse(json));
+		const person = items.find((item) => item['@type'] === 'Person');
+		const event = items.find((item) => item['@type'] === 'Event');
+		assert.equal(person.image, expected);
+		assert.equal(event.image, expected);
+		assert.equal(event.performer.image, expected);
+	});
 }
+
+test('the press page credits the Creative Commons photo of Bob Metcalfe', async () => {
+	const html = await (await fetch(`${origin}/press`)).text();
+	assert.ok(html.includes('Andreu Veà, WiWiW.org'));
+	assert.ok(html.includes('href="https://commons.wikimedia.org/wiki/File:With_Bob_Metcalfe_(cropped).jpg"'));
+	assert.ok(html.includes('href="https://creativecommons.org/licenses/by-sa/3.0/"'));
+	assert.ok(html.includes('keep their original credits'));
+});
 
 for (const url of [
 	'https://upload.wikimedia.org/wikipedia/commons/8/85/With_Bob_Metcalfe_%28cropped%29.jpg',

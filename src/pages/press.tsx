@@ -142,6 +142,28 @@ export default function Press() {
 								Speaker photographs taken or commissioned by Turing Minds
 							</li>
 						</ul>
+						<h3 className='text-lg font-medium mt-6 mb-2 text-slate-900'>Photo Credits</h3>
+						<p className='text-slate-700 leading-relaxed font-light'>
+							Portraits from third parties keep their original credits and licenses. The portrait of Bob Metcalfe is{' '}
+							<a
+								href='https://commons.wikimedia.org/wiki/File:With_Bob_Metcalfe_(cropped).jpg'
+								target='_blank'
+								rel='noopener noreferrer'
+								className='text-[#013057] underline hover:text-[#a4925a] transition-colors'
+							>
+								With Bob Metcalfe (cropped)
+							</a>{' '}
+							by Andreu Veà, WiWiW.org, licensed under{' '}
+							<a
+								href='https://creativecommons.org/licenses/by-sa/3.0/'
+								target='_blank'
+								rel='noopener noreferrer'
+								className='text-[#013057] underline hover:text-[#a4925a] transition-colors'
+							>
+								CC BY-SA 3.0
+							</a>
+							.
+						</p>
 					</motion.section>
 
 					{/* Attribution Requirements */}
